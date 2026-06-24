@@ -29,138 +29,117 @@ class VGTypography {
 
   // ── Type Scale ───────────────────────────────────────────────────────────
 
-  /// 48 / 56 — Hero metric on the dashboard (e.g. total kWh recovered).
   static const TextStyle displayLg = TextStyle(
-    fontSize: 48,
-    height: 56 / 48,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -1.2,
-  );
-
-  /// 36 / 44 — Section header, modal titles.
-  static const TextStyle displaySm = TextStyle(
-    fontSize: 36,
-    height: 44 / 36,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -0.8,
-  );
-
-  /// 30 / 36 — Page title.
-  static const TextStyle headingLg = TextStyle(
-    fontSize: 30,
-    height: 36 / 30,
-    fontWeight: FontWeight.w600,
-    letterSpacing: -0.5,
-  );
-
-  /// 24 / 32 — Card group title.
-  static const TextStyle headingMd = TextStyle(
     fontSize: 24,
     height: 32 / 24,
     fontWeight: FontWeight.w600,
-    letterSpacing: -0.3,
+    letterSpacing: -0.24, // -0.01em
   );
 
-  /// 20 / 28 — Card title, dialog heading.
-  static const TextStyle headingSm = TextStyle(
+  static const TextStyle displaySm = TextStyle(
     fontSize: 20,
     height: 28 / 20,
     fontWeight: FontWeight.w600,
-    letterSpacing: -0.2,
+    letterSpacing: -0.2, // -0.01em
   );
 
-  /// 18 / 24 — Emphasized body, section sub-header.
-  static const TextStyle titleLg = TextStyle(
-    fontSize: 18,
-    height: 24 / 18,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0,
-  );
-
-  /// 16 / 22 — Default card title, nav item.
-  static const TextStyle titleMd = TextStyle(
+  static const TextStyle headingLg = TextStyle(
     fontSize: 16,
-    height: 22 / 16,
+    height: 24 / 16,
     fontWeight: FontWeight.w600,
     letterSpacing: 0,
   );
 
-  /// 14 / 20 — Primary body text.
+  static const TextStyle headingMd = TextStyle(
+    fontSize: 16,
+    height: 24 / 16,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+  );
+
+  static const TextStyle headingSm = TextStyle(
+    fontSize: 14,
+    height: 20 / 14,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+  );
+
+  static const TextStyle titleLg = TextStyle(
+    fontSize: 16,
+    height: 24 / 16,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+  );
+
+  static const TextStyle titleMd = TextStyle(
+    fontSize: 14,
+    height: 20 / 14,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+  );
+
   static const TextStyle bodyLg = TextStyle(
+    fontSize: 16,
+    height: 24 / 16,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+
+  static const TextStyle bodyMd = TextStyle(
     fontSize: 14,
     height: 20 / 14,
     fontWeight: FontWeight.w400,
     letterSpacing: 0,
   );
 
-  /// 13 / 18 — Compact body text, table cells.
-  static const TextStyle bodyMd = TextStyle(
-    fontSize: 13,
-    height: 18 / 13,
+  static const TextStyle caption = TextStyle(
+    fontSize: 12,
+    height: 18 / 12,
     fontWeight: FontWeight.w400,
     letterSpacing: 0,
   );
 
-  /// 12 / 16 — Captions, labels, metadata.
-  static const TextStyle caption = TextStyle(
-    fontSize: 12,
-    height: 16 / 12,
-    fontWeight: FontWeight.w400,
-    letterSpacing: 0.1,
-  );
-
-  /// 11 / 14 — Micro labels, badge text, chart axis ticks.
   static const TextStyle micro = TextStyle(
     fontSize: 11,
     height: 14 / 11,
     fontWeight: FontWeight.w500,
-    letterSpacing: 0.2,
+    letterSpacing: 0.55, // 0.05em
   );
 
   // ── Weight Variants ──────────────────────────────────────────────────────
-  // These produce a new TextStyle; callers use them as:
-  //   `VGTypography.bodyLg.medium`
-
-  // Extension methods below.
 
   // ── Monospace Styles ─────────────────────────────────────────────────────
-  // Used for meter readings, kWh values, timestamps, and any numeric
-  // readout that benefits from tabular (fixed-width) alignment.
 
-  /// Large mono — hero KPI value.
   static const TextStyle monoLg = TextStyle(
-    fontSize: 32,
-    height: 40 / 32,
-    fontWeight: FontWeight.w700,
-    fontFeatures: [FontFeature.tabularFigures()],
-    letterSpacing: -0.5,
-  );
-
-  /// Medium mono — card metric value.
-  static const TextStyle monoMd = TextStyle(
     fontSize: 20,
     height: 28 / 20,
     fontWeight: FontWeight.w600,
     fontFeatures: [FontFeature.tabularFigures()],
+    letterSpacing: -0.2,
+  );
+
+  static const TextStyle monoMd = TextStyle(
+    fontSize: 14,
+    height: 20 / 14,
+    fontWeight: FontWeight.w500,
+    fontFeatures: [FontFeature.tabularFigures()],
     letterSpacing: 0,
   );
 
-  /// Small mono — table cells, timestamps.
   static const TextStyle monoSm = TextStyle(
-    fontSize: 13,
-    height: 18 / 13,
-    fontWeight: FontWeight.w500,
+    fontSize: 12,
+    height: 18 / 12,
+    fontWeight: FontWeight.w400,
     fontFeatures: [FontFeature.tabularFigures()],
-    letterSpacing: 0.3,
+    letterSpacing: 0,
   );
 
-  /// Micro mono — chart axis values.
   static const TextStyle monoXs = TextStyle(
     fontSize: 11,
     height: 14 / 11,
     fontWeight: FontWeight.w400,
     fontFeatures: [FontFeature.tabularFigures()],
-    letterSpacing: 0.3,
+    letterSpacing: 0,
   );
 
   // ── Material TextTheme Builder ───────────────────────────────────────────

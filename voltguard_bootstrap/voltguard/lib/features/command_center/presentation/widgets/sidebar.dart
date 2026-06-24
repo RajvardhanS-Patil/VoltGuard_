@@ -160,7 +160,7 @@ class _NavItem extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: VGSpacing.sm),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(4),
       ),
       child: ListTile(
         leading: Icon(icon, color: color, size: 22),
@@ -177,9 +177,9 @@ class _NavItem extends StatelessWidget {
                 color: VGColors.danger,
               )
             : null,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
         onTap: onTap,
-        hoverColor: VGColors.surfaceHover.withValues(alpha: 0.05),
+        hoverColor: VGColors.surfaceHover,
       ),
     );
   }

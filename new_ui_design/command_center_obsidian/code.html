@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VOLTGUARD Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        /* Grid Schematic Styles */
+        .node-box {
+            border: 1px solid #262626;
+            background: #171717;
+            transition: all 0.2s ease;
+        }
+        .node-box:hover {
+            border-color: #a78bfa;
+            background: #1e1e1e;
+        }
+        .connection-line {
+            stroke: #262626;
+            stroke-width: 1;
+        }
+        /* Monospace for data */
+        .mono {
+            font-family: 'Geist Mono', monospace;
+        }
+        /* High density scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#262626",
+                      "surface-dim": "#0a0a0a",
+                      "primary": "#a78bfa",
+                      "on-tertiary-fixed-variant": "#581c87",
+                      "on-secondary-container": "#e5e5e5",
+                      "tertiary": "#fde047",
+                      "surface-container": "#171717",
+                      "background": "#0a0a0a",
+                      "on-tertiary-fixed": "#1e1b4b",
+                      "on-tertiary": "#000000",
+                      "on-primary-container": "#ede9fe",
+                      "on-primary-fixed-variant": "#4c1d95",
+                      "on-primary": "#000000",
+                      "on-primary-fixed": "#1e1b4b",
+                      "inverse-surface": "#ffffff",
+                      "surface-bright": "#262626",
+                      "outline": "#404040",
+                      "tertiary-fixed-dim": "#ca8a04",
+                      "tertiary-fixed": "#fef08a",
+                      "error": "#ef4444",
+                      "error-container": "#7f1d1d",
+                      "surface-tint": "#a78bfa",
+                      "surface": "#0a0a0a",
+                      "secondary": "#a3a3a3",
+                      "secondary-container": "#262626",
+                      "secondary-fixed": "#e5e5e5",
+                      "on-secondary-fixed": "#000000",
+                      "on-surface-variant": "#a3a3a3",
+                      "on-surface": "#ffffff",
+                      "on-secondary-fixed-variant": "#404040",
+                      "on-background": "#ffffff",
+                      "primary-fixed": "#ddd6fe",
+                      "secondary-fixed-dim": "#737373",
+                      "surface-container-highest": "#262626",
+                      "tertiary-container": "#422006",
+                      "primary-fixed-dim": "#a78bfa",
+                      "on-secondary": "#000000",
+                      "inverse-primary": "#7c3aed",
+                      "surface-container-lowest": "#050505",
+                      "on-error": "#ffffff",
+                      "primary-container": "#5b21b6",
+                      "surface-container-high": "#1f1f1f",
+                      "inverse-on-surface": "#0a0a0a",
+                      "on-tertiary-container": "#fef08a",
+                      "outline-variant": "#262626",
+                      "surface-container-low": "#121212",
+                      "on-error-container": "#fecaca"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.5rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "16px",
+                      "container-padding": "12px",
+                      "margin": "16px",
+                      "stack-sm": "4px",
+                      "stack-md": "8px",
+                      "unit": "4px",
+                      "gutter": "12px"
+              },
+              "fontFamily": {
+                      "label-md": ["Geist"],
+                      "headline-lg": ["Geist"],
+                      "mono-sm": ["monospace"],
+                      "body-md": ["Geist"],
+                      "body-sm": ["Geist"],
+                      "label-sm": ["Geist"],
+                      "headline-md": ["Geist"],
+                      "body-lg": ["Geist"],
+                      "headline-sm": ["Geist"]
+              },
+              "fontSize": {
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "mono-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface text-primary font-headline-sm text-headline-sm border-b border-outline-variant flex justify-between items-center px-margin h-14 z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">VOLTGUARD</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-primary font-label-md" href="#">Command</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high px-2 py-1 transition-colors duration-200 font-label-md" href="#">Incidents</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high px-2 py-1 transition-colors duration-200 font-label-md" href="#">Revenue</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high px-2 py-1 transition-colors duration-200 font-label-md" href="#">Settings</a>
+</div>
+<span class="material-symbols-outlined cursor-pointer text-on-surface-variant" data-icon="search">search</span>
+</div>
+</header>
+<main class="flex-grow p-4 md:p-6 lg:p-8 max-w-[1600px] mx-auto w-full grid grid-cols-12 gap-gutter">
+<!-- Top Metrics Row -->
+<div class="col-span-12 grid grid-cols-1 md:grid-cols-3 gap-gutter mb-2">
+<!-- Grid Health -->
+<div class="border border-outline-variant p-4 bg-surface-container flex flex-col justify-between rounded-lg">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest">Grid Health</span>
+<div class="flex items-end justify-between mt-2">
+<span class="text-headline-lg font-headline-lg text-primary">98.2%</span>
+<span class="text-mono-sm font-mono-sm text-primary flex items-center gap-1">
+                        NOMINAL <span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(167,139,250,0.5)]"></span>
+</span>
+</div>
+</div>
+<!-- Active Alerts -->
+<div class="border border-outline-variant p-4 bg-surface-container flex flex-col justify-between rounded-lg">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest">Active Alerts</span>
+<div class="flex items-end justify-between mt-2">
+<span class="text-headline-lg font-headline-lg text-error">14</span>
+<span class="text-mono-sm font-mono-sm text-error flex items-center gap-1">
+                        CRITICAL <span class="w-2 h-2 rounded-full bg-error"></span>
+</span>
+</div>
+</div>
+<!-- Revenue Loss -->
+<div class="border border-outline-variant p-4 bg-surface-container flex flex-col justify-between rounded-lg">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest">Revenue Loss (24H)</span>
+<div class="flex items-end justify-between mt-2">
+<span class="text-headline-lg font-headline-lg text-on-surface">$1,402.10</span>
+<span class="text-mono-sm font-mono-sm text-on-surface-variant">UTC-0</span>
+</div>
+</div>
+</div>
+<!-- Main Schematic View -->
+<div class="col-span-12 lg:col-span-8 border border-outline-variant bg-surface-container flex flex-col min-h-[500px] rounded-lg overflow-hidden">
+<div class="p-3 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<span class="text-label-md font-label-md text-on-surface font-bold">GRID SCHEMATIC : AREA-01</span>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-surface-container-high text-on-surface text-label-sm border border-outline rounded-lg transition-colors hover:bg-outline-variant">AUTO-SCALE</button>
+<button class="px-3 py-1 bg-primary text-on-primary text-label-sm font-bold border border-primary rounded-lg hover:brightness-110 transition-all">LIVE RELAY</button>
+</div>
+</div>
+<div class="flex-grow relative overflow-hidden bg-surface-container-lowest flex items-center justify-center p-8">
+<!-- SVG Schematic Diagram -->
+<svg class="w-full h-full max-h-[400px]" viewbox="0 0 800 400">
+<!-- Connections -->
+<line class="connection-line" x1="400" x2="150" y1="200" y2="100"></line>
+<line class="connection-line" x1="400" x2="650" y1="200" y2="100"></line>
+<line class="connection-line" x1="400" x2="150" y1="200" y2="300"></line>
+<line class="connection-line" x1="400" x2="650" y1="200" y2="300"></line>
+<line class="connection-line" x1="400" x2="400" y1="200" y2="50"></line>
+<!-- Nodes -->
+<!-- Central Node -->
+<g class="cursor-pointer" transform="translate(350, 175)">
+<rect class="node-box" height="50" rx="4" width="100"></rect>
+<text class="mono text-[10px] font-bold" fill="#a78bfa" text-anchor="middle" x="50" y="30">NODE-01</text>
+</g>
+<!-- Leaf Nodes -->
+<g transform="translate(100, 75)">
+<rect class="node-box" height="40" rx="4" width="80"></rect>
+<text class="mono text-[10px]" fill="#ffffff" text-anchor="middle" x="40" y="25">ZONE-A</text>
+</g>
+<g transform="translate(620, 75)">
+<rect class="node-box" height="40" rx="4" width="80"></rect>
+<text class="mono text-[10px]" fill="#ffffff" text-anchor="middle" x="40" y="25">ZONE-B</text>
+</g>
+<g transform="translate(100, 275)">
+<rect class="node-box" height="40" rx="4" width="80"></rect>
+<text class="mono text-[10px]" fill="#ffffff" text-anchor="middle" x="40" y="25">ZONE-C</text>
+</g>
+<g transform="translate(620, 275)">
+<rect class="node-box" height="40" rx="4" stroke="#ef4444" width="80"></rect>
+<text class="mono text-[10px]" fill="#ef4444" text-anchor="middle" x="40" y="25">ZONE-D</text>
+</g>
+<g transform="translate(360, 10)">
+<rect class="node-box" height="40" rx="4" width="80"></rect>
+<text class="mono text-[10px]" fill="#ffffff" text-anchor="middle" x="40" y="25">ZONE-E</text>
+</g>
+</svg>
+<!-- Schematic Overlay info -->
+<div class="absolute bottom-4 left-4 bg-surface-container border border-outline-variant p-3 text-mono-sm font-mono-sm pointer-events-none rounded-lg backdrop-blur-md bg-opacity-80">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 bg-primary"></span>
+<span>LOAD: 4.2 GW</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-error"></span>
+<span>ERR: 1 ACTIVE</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Alert List / Operational Logs -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter">
+<!-- Alert List -->
+<div class="border border-outline-variant bg-surface-container flex flex-col h-[300px] rounded-lg overflow-hidden">
+<div class="p-3 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<span class="text-label-md font-label-md text-on-surface font-bold uppercase tracking-tight">Active Alerts</span>
+<span class="text-error text-mono-sm font-bold">14 PENDING</span>
+</div>
+<div class="overflow-y-auto flex-grow divide-y divide-outline-variant">
+<div class="p-3 hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<span class="text-error font-mono-sm text-[10px] uppercase font-bold">Critical</span>
+<span class="text-on-surface-variant font-mono-sm text-[10px]">14:22:10</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface">Transformer T-09: Phase Imbalance</p>
+</div>
+<div class="p-3 hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<span class="text-tertiary font-mono-sm text-[10px] uppercase font-bold">Warning</span>
+<span class="text-on-surface-variant font-mono-sm text-[10px]">14:18:45</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface">House C: Meter Anomaly Detected</p>
+</div>
+<div class="p-3 hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<span class="text-error font-mono-sm text-[10px] uppercase font-bold">Critical</span>
+<span class="text-on-surface-variant font-mono-sm text-[10px]">14:05:01</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface">Node-01-D: Voltage Drop (Sub-10%)</p>
+</div>
+<div class="p-3 hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<span class="text-on-surface-variant font-mono-sm text-[10px] uppercase font-bold">Notice</span>
+<span class="text-on-surface-variant font-mono-sm text-[10px]">13:58:33</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface">Area-01: Scheduled Maintenance Start</p>
+</div>
+</div>
+</div>
+<!-- Operational Logs (System History) -->
+<div class="border border-outline-variant bg-surface-container-lowest flex flex-col h-[184px] rounded-lg overflow-hidden">
+<div class="p-2 border-b border-outline-variant bg-black flex justify-between items-center">
+<span class="text-mono-sm font-mono-sm text-on-surface-variant text-[10px] uppercase font-bold">Operational Logs</span>
+<span class="text-primary text-mono-sm text-[10px]">STREAM ACTIVE</span>
+</div>
+<div class="overflow-y-auto flex-grow p-2 mono text-[11px] text-primary leading-tight">
+<div class="mb-1 opacity-60">[14:23:44] CMD_EXE: AUTH_TOKEN_REQUEST (USER_09)</div>
+<div class="mb-1 opacity-60">[14:23:40] SYS: HEARTBEAT_PULSE_OK</div>
+<div class="mb-1 opacity-100">[14:23:35] ALERT: T-09_SENSOR_CALIBRATION_FAIL</div>
+<div class="mb-1 opacity-80">[14:23:30] LOG: RELAY_STATE_CHANGED (ID:8832)</div>
+<div class="mb-1 opacity-60">[14:23:25] NET: HANDSHAKE_ESTABLISHED (NODE_42)</div>
+<div class="mb-1 opacity-40">[14:23:20] SYS: DIAGNOSTIC_COMPLETED</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface border-t border-outline-variant flex justify-around items-center h-16 px-container-padding">
+<button class="flex flex-col items-center justify-center text-primary font-medium active:opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-label-sm text-label-sm">Command</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="font-label-sm text-label-sm">Incidents</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-sm text-label-sm">Revenue</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface active:opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</button>
+</nav>
+<!-- Floating status indicator -->
+<div class="fixed bottom-20 right-6 hidden lg:flex flex-col items-end gap-2 pointer-events-none">
+<div class="bg-surface-container border border-outline-variant px-4 py-2 flex items-center gap-3 rounded-lg backdrop-blur-md">
+<div class="flex flex-col items-end">
+<span class="text-[9px] font-mono-sm text-on-surface-variant uppercase">Current Frequency</span>
+<span class="text-headline-sm font-headline-sm mono text-primary">60.02 Hz</span>
+</div>
+<div class="w-[1px] h-8 bg-outline-variant"></div>
+<div class="flex flex-col items-end">
+<span class="text-[9px] font-mono-sm text-on-surface-variant uppercase">System Load</span>
+<span class="text-headline-sm font-headline-sm mono text-primary">74.8%</span>
+</div>
+</div>
+</div>
+<script>
+        // Simple interactive element to simulate live relay
+        const centralNodeRect = document.querySelector('g rect');
+        if (centralNodeRect) {
+            setInterval(() => {
+                const currentStroke = centralNodeRect.style.stroke;
+                centralNodeRect.style.stroke = currentStroke === 'rgb(167, 139, 250)' ? '#262626' : '#a78bfa';
+                centralNodeRect.style.strokeWidth = currentStroke === 'rgb(167, 139, 250)' ? '1' : '2';
+            }, 2000);
+        }
+    </script>
+</body></html>

@@ -214,7 +214,7 @@ class AppTheme {
         disabledColor: VGColors.surface1,
         selectedColor: VGColors.primaryMuted,
         side: const BorderSide(color: VGColors.borderSubtle),
-        shape: RoundedRectangleBorder(borderRadius: VGRadii.fullRadius),
+        shape: RoundedRectangleBorder(borderRadius: VGRadii.badge),
         labelStyle: VGTypography.caption.copyWith(color: VGColors.textSecondary),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       ),

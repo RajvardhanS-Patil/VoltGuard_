@@ -16,7 +16,7 @@ class AiAdvisorReportCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: VGColors.surface1,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(4),
         border: Border.all(color: VGColors.borderSubtle),
       ),
       child: Column(
@@ -27,7 +27,7 @@ class AiAdvisorReportCard extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               color: VGColors.primary.withValues(alpha: 0.1),
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
               border: Border(bottom: BorderSide(color: VGColors.primary.withValues(alpha: 0.3))),
             ),
             child: Row(
@@ -48,7 +48,7 @@ class AiAdvisorReportCard extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
                     color: VGColors.surface0,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(4),
                     border: Border.all(color: VGColors.primary.withValues(alpha: 0.5)),
                   ),
                   child: const Text(
@@ -173,7 +173,7 @@ class AiAdvisorReportCard extends StatelessWidget {
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           color: VGColors.surface2,
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(4),
                           border: Border.all(color: VGColors.borderSubtle),
                         ),
                         child: Column(
@@ -215,7 +215,7 @@ class AiAdvisorReportCard extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: VGColors.surface0,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(4),
                     border: Border.all(color: VGColors.borderSubtle),
                   ),
                   child: Row(

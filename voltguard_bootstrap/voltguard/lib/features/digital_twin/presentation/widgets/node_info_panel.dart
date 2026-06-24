@@ -29,15 +29,8 @@ class NodeInfoPanel extends StatelessWidget {
       margin: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: VGColors.surface1,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(4),
         border: Border.all(color: VGColors.borderSubtle),
-        boxShadow: const [
-          BoxShadow(
-            color: Colors.black26,
-            blurRadius: 10,
-            offset: Offset(0, 4),
-          )
-        ],
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

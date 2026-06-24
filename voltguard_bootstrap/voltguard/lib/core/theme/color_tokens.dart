@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // VoltGuard Design System — Color Tokens
 //
-// Design DNA: Tesla Energy × Palantir Foundry × Linear × Apple
+// Design DNA: Obsidian × Enterprise Utility Command Center
 //
 // Palette philosophy:
 //   • Dark-first — every token is tuned for contrast on near-black canvas
@@ -11,129 +11,117 @@ import 'package:flutter/material.dart';
 //   • Semantic over decorative — feature code reads `VGColors.flowTheft`,
 //     never a raw hex literal
 //   • Glow > shadow — on dark surfaces, colored glow replaces traditional
-//     elevation shadows (matches the "energy command center" motif)
+//     elevation shadows
 // ─────────────────────────────────────────────────────────────────────────────
 
 class VGColors {
   VGColors._();
 
   // ── Canvas & Surface Hierarchy (darkest → lightest) ─────────────────────
-  // Each step adds ~7-8 lightness units so the jump is perceptible but
-  // never harsh. Think Linear's sidebar → content → popover progression.
 
-  /// The void — deepest background behind everything. (Pure Black for Tesla/Foundry look)
-  static const Color canvas       = Color(0xFF000000);
+  /// The void — deepest background behind everything. (Obsidian #0a0a0a)
+  static const Color canvas       = Color(0xFF0A0A0A);
 
-  /// Default page / scaffold background. (Very dark grey)
-  static const Color surface0     = Color(0xFF090A0E);
+  /// Default page / scaffold background.
+  static const Color surface0     = Color(0xFF0A0A0A);
 
-  /// Cards, panels, list items.
-  static const Color surface1     = Color(0xFF13151E);
+  /// Cards, panels, list items. (#171717)
+  static const Color surface1     = Color(0xFF171717);
 
-  /// Elevated cards, modals, sheets.
-  static const Color surface2     = Color(0xFF1B1D28);
+  /// Elevated cards, modals, sheets. (#1f1f1f)
+  static const Color surface2     = Color(0xFF1F1F1F);
 
-  /// Popovers, dropdowns, command-palette.
-  static const Color surface3     = Color(0xFF232632);
+  /// Popovers, dropdowns, command-palette. (#262626)
+  static const Color surface3     = Color(0xFF262626);
 
   /// Hover highlight on interactive surfaces.
-  static const Color surfaceHover = Color(0xFF2B2E3C);
+  static const Color surfaceHover = Color(0xFF262626);
 
   // ── Borders ──────────────────────────────────────────────────────────────
-  // Opacity-based so they adapt to any surface underneath.
+  // Solid borders for strict enterprise UI
 
-  static const Color borderSubtle  = Color(0x0FFFFFFF); //  6 %
-  static const Color borderDefault = Color(0x1AFFFFFF); // 10 %
-  static const Color borderStrong  = Color(0x26FFFFFF); // 15 %
+  static const Color borderSubtle  = Color(0xFF262626); //  surface-variant
+  static const Color borderDefault = Color(0xFF404040); //  outline
+  static const Color borderStrong  = Color(0xFF52525B);
 
   // ── Text ─────────────────────────────────────────────────────────────────
 
   /// High-emphasis headings and primary body copy.
-  static const Color textPrimary   = Color(0xFFF4F4F5);
+  static const Color textPrimary   = Color(0xFFFFFFFF);
 
   /// Secondary labels, descriptions.
-  static const Color textSecondary = Color(0xFFA1A1AA);
+  static const Color textSecondary = Color(0xFFA3A3A3);
 
   /// Tertiary hints, timestamps, helper text.
-  static const Color textTertiary  = Color(0xFF71717A);
+  static const Color textTertiary  = Color(0xFF737373);
 
   /// Disabled / placeholder text.
-  static const Color textDisabled  = Color(0xFF3F3F46);
+  static const Color textDisabled  = Color(0xFF404040);
 
   /// Text on colored / light surfaces.
-  static const Color textInverse   = Color(0xFF09090B);
+  static const Color textInverse   = Color(0xFF000000);
 
-  // ── Brand / Primary — Electric Blue ─────────────────────────────────────
-  // Derived from Linear's signature blue, shifted warmer to evoke
-  // high-voltage electricity.
+  // ── Brand / Primary — Cyan ─────────────────────────────────────
+  // Enterprise utility primary accent
 
-  static const Color primary       = Color(0xFF3B82F6);
-  static const Color primaryHover  = Color(0xFF2563EB);
-  static const Color primaryActive = Color(0xFF1D4ED8);
-  static const Color primaryMuted  = Color(0x1A3B82F6); // 10 %
-  static const Color primarySubtle = Color(0x0D3B82F6); //  5 %
+  static const Color primary       = Color(0xFFA8E8FF);
+  static const Color primaryHover  = Color(0xFF3CD7FF);
+  static const Color primaryActive = Color(0xFF00D4FF);
+  static const Color primaryMuted  = Color(0x1AA8E8FF); // 10 %
+  static const Color primarySubtle = Color(0x0DA8E8FF); //  5 %
 
-  // ── Accent — Energy Cyan ────────────────────────────────────────────────
-  // The "live energy" color. Used for active power flow, real-time data
-  // pulses, and the Digital Twin's healthy-flow glow.
+  // ── Accent ────────────────────────────────────────────────
+  // Re-use primary for active energy flow
 
-  static const Color accent       = Color(0xFF22D3EE);
-  static const Color accentHover  = Color(0xFF06B6D4);
-  static const Color accentMuted  = Color(0x1A22D3EE); // 10 %
-  static const Color accentSubtle = Color(0x0D22D3EE); //  5 %
+  static const Color accent       = Color(0xFFA8E8FF);
+  static const Color accentHover  = Color(0xFF3CD7FF);
+  static const Color accentMuted  = Color(0x1AA8E8FF); // 10 %
+  static const Color accentSubtle = Color(0x0DA8E8FF); //  5 %
 
   // ── Semantic ─────────────────────────────────────────────────────────────
 
-  static const Color success      = Color(0xFF34D399);
-  static const Color successMuted = Color(0x1A34D399);
-  static const Color warning      = Color(0xFFFBBF24);
-  static const Color warningMuted = Color(0x1AFBBF24);
-  static const Color danger       = Color(0xFFEF4444);
+  static const Color success      = Color(0xFF22C55E); // green-500
+  static const Color successMuted = Color(0x1A22C55E);
+  static const Color warning      = Color(0xFFEAB308); // yellow-500
+  static const Color warningMuted = Color(0x1AEAB308);
+  static const Color danger       = Color(0xFFEF4444); // red-500
   static const Color dangerMuted  = Color(0x1AEF4444);
-  static const Color info         = Color(0xFF60A5FA);
-  static const Color infoMuted    = Color(0x1A60A5FA);
+  static const Color info         = Color(0xFF3B82F6); // blue-500
+  static const Color infoMuted    = Color(0x1A3B82F6);
 
   // ── Flow States ──────────────────────────────────────────────────────────
   // The five canonical states of electricity flow through a metered node.
-  // These directly drive the Digital Twin's node / edge color-coding.
 
-  static const Color flowNormal          = Color(0xFF34D399);
-  static const Color flowHighConsumption = Color(0xFF22D3EE);
-  static const Color flowSuspicious      = Color(0xFFFBBF24);
-  static const Color flowTheft           = Color(0xFFF87171);
+  static const Color flowNormal          = Color(0xFF22C55E);
+  static const Color flowHighConsumption = Color(0xFFA8E8FF);
+  static const Color flowSuspicious      = Color(0xFFEAB308);
+  static const Color flowTheft           = Color(0xFFEF4444);
   static const Color flowOffline         = Color(0xFF52525B);
 
   // ── Risk Tiers ───────────────────────────────────────────────────────────
-  // Four-band severity scale for anomaly scoring, house risk badges, and
-  // dashboard health gauges.
+  // Four-band severity scale for anomaly scoring, house risk badges
 
-  static const Color riskLow      = Color(0xFF34D399);
-  static const Color riskMedium   = Color(0xFFFBBF24);
-  static const Color riskHigh     = Color(0xFFFB923C);
+  static const Color riskLow      = Color(0xFF22C55E);
+  static const Color riskMedium   = Color(0xFFEAB308);
+  static const Color riskHigh     = Color(0xFFF97316); // orange-500
   static const Color riskCritical = Color(0xFFEF4444);
 
   // ── Glow Colors ──────────────────────────────────────────────────────────
-  // Used for BoxShadow `color` on glowing cards, pulsing indicators, and
-  // the Digital Twin's anomaly halos. 25 % base opacity — callers can
-  // further modulate via `.withValues(alpha: )`.
 
-  static const Color glowPrimary = Color(0x403B82F6);
-  static const Color glowCyan    = Color(0x4022D3EE);
+  static const Color glowPrimary = Color(0x40A8E8FF);
+  static const Color glowCyan    = Color(0x40A8E8FF);
   static const Color glowDanger  = Color(0x40EF4444);
-  static const Color glowSuccess = Color(0x4034D399);
-  static const Color glowWarning = Color(0x40FBBF24);
+  static const Color glowSuccess = Color(0x4022C55E);
+  static const Color glowWarning = Color(0x40EAB308);
 
   // ── Chart Palette ────────────────────────────────────────────────────────
-  // A curated 6-color palette for fl_chart series that maintains contrast
-  // against dark surfaces and avoids the flow-state palette to prevent
-  // semantic confusion.
-
+  
   static const List<Color> chartPalette = [
+    Color(0xFFA8E8FF), // Cyan
     Color(0xFF818CF8), // indigo-400
-    Color(0xFF38BDF8), // sky-400
-    Color(0xFFA78BFA), // violet-400
     Color(0xFF2DD4BF), // teal-400
-    Color(0xFFFB923C), // orange-400
+    Color(0xFFEAB308), // yellow-500
+    Color(0xFFF97316), // orange-500
     Color(0xFFF472B6), // pink-400
   ];
 }

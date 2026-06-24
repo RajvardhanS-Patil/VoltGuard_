@@ -20,7 +20,7 @@ class RecoveryAnalyticsPanel extends ConsumerWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: VGColors.surface1,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(4),
         border: Border.all(color: VGColors.borderSubtle),
       ),
       child: Column(

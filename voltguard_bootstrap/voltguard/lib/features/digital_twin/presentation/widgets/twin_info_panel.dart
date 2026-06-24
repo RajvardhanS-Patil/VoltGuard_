@@ -7,8 +7,8 @@ import '../../../../core/theme/spacing.dart';
 import '../../../../core/theme/typography.dart';
 import '../../../../shared/widgets/vg_badge.dart';
 import '../../../../shared/widgets/vg_button.dart';
-import '../../../../shared/widgets/vg_glass_panel.dart';
 import '../../../../shared/widgets/vg_status_indicator.dart';
+import '../../../../shared/widgets/voltguard_card.dart';
 import '../../application/twin_providers.dart';
 import '../../application/twin_topology.dart';
 
@@ -71,7 +71,7 @@ class _PanelContent extends ConsumerWidget {
     return Container(
       width: 320,
       margin: const EdgeInsets.all(VGSpacing.lg),
-      child: VGGlassPanel(
+      child: VoltGuardCard(
         padding: const EdgeInsets.all(VGSpacing.lg),
         child: Column(
           mainAxisSize: MainAxisSize.min,

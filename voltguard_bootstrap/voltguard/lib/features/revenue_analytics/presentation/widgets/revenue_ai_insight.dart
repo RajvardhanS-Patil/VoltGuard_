@@ -16,7 +16,7 @@ class RevenueAiInsight extends ConsumerWidget {
     return Container(
       decoration: BoxDecoration(
         color: VGColors.surface1,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(4),
         border: Border.all(color: VGColors.primary.withValues(alpha: 0.5)),
       ),
       child: Column(
@@ -26,7 +26,7 @@ class RevenueAiInsight extends ConsumerWidget {
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               color: VGColors.primary.withValues(alpha: 0.1),
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
               border: Border(bottom: BorderSide(color: VGColors.primary.withValues(alpha: 0.3))),
             ),
             child: Row(
@@ -89,7 +89,7 @@ class RevenueAiInsight extends ConsumerWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
                         color: VGColors.danger.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(4),
                         border: Border.all(color: VGColors.danger),
                       ),
                       child: Text(zone, style: const TextStyle(color: VGColors.danger, fontSize: 12, fontWeight: FontWeight.bold)),

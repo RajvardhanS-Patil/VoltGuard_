@@ -39,7 +39,7 @@ class IncidentListPanel extends ConsumerWidget {
                     filled: true,
                     fillColor: VGColors.surface2,
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(4),
                       borderSide: BorderSide.none,
                     ),
                     contentPadding: const EdgeInsets.symmetric(vertical: 0),
@@ -66,7 +66,7 @@ class IncidentListPanel extends ConsumerWidget {
                             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                           ),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(4),
                             side: BorderSide(
                               color: isSelected ? VGColors.primary : VGColors.borderSubtle,
                             ),

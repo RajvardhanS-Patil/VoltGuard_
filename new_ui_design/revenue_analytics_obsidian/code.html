@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VoltGuard Revenue Analytics - Obsidian</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a; /* Obsidian near-black */
+            color: #f8fafc; /* High contrast text */
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+        }
+        .chart-container {
+            position: relative;
+            height: 120px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .trend-line {
+            stroke: #a78bfa; /* Primary Purple Accent */
+            stroke-width: 1.5;
+            fill: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#171717",
+                      "surface-dim": "#0a0a0a",
+                      "primary": "#a78bfa", /* Obsidian Purple */
+                      "on-tertiary-fixed-variant": "#4c1d95",
+                      "on-secondary-container": "#e5e7eb",
+                      "tertiary": "#f472b6",
+                      "surface-container": "#111111",
+                      "background": "#0a0a0a",
+                      "on-tertiary-fixed": "#2e1065",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-container": "#ede9fe",
+                      "on-primary-fixed-variant": "#5b21b6",
+                      "on-primary": "#000000",
+                      "on-primary-fixed": "#1e1b4b",
+                      "inverse-surface": "#f8fafc",
+                      "surface-bright": "#1f1f1f",
+                      "outline": "#404040",
+                      "tertiary-fixed-dim": "#f472b6",
+                      "tertiary-fixed": "#fce7f3",
+                      "error": "#ef4444",
+                      "error-container": "#450a0a",
+                      "surface-tint": "#a78bfa",
+                      "surface": "#0a0a0a",
+                      "secondary": "#a3a3a3",
+                      "secondary-container": "#262626",
+                      "secondary-fixed": "#e5e5e5",
+                      "on-secondary-fixed": "#000000",
+                      "on-surface-variant": "#a3a3a3",
+                      "on-surface": "#f8fafc",
+                      "on-secondary-fixed-variant": "#404040",
+                      "on-background": "#f8fafc",
+                      "primary-fixed": "#ddd6fe",
+                      "secondary-fixed-dim": "#a3a3a3",
+                      "surface-container-highest": "#262626",
+                      "tertiary-container": "#831843",
+                      "primary-fixed-dim": "#a78bfa",
+                      "on-secondary": "#000000",
+                      "inverse-primary": "#7c3aed",
+                      "surface-container-lowest": "#050505",
+                      "on-error": "#ffffff",
+                      "primary-container": "#a78bfa",
+                      "surface-container-high": "#1a1a1a",
+                      "inverse-on-surface": "#0a0a0a",
+                      "on-tertiary-container": "#fce7f3",
+                      "outline-variant": "#262626",
+                      "surface-container-low": "#0d0d0d",
+                      "on-error-container": "#fca5a5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "16px",
+                      "container-padding": "12px",
+                      "margin": "16px",
+                      "stack-sm": "4px",
+                      "stack-md": "8px",
+                      "unit": "4px",
+                      "gutter": "12px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "mono-sm": ["monospace"],
+                      "body-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "mono-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky border-b border-outline-variant bg-surface flex justify-between items-center px-margin h-14 z-40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">bolt</span>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface uppercase">VOLTGUARD</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-high transition-colors duration-200 rounded">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<div class="hidden md:flex gap-6 items-center">
+<span class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface cursor-pointer">Command</span>
+<span class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface cursor-pointer">Incidents</span>
+<span class="font-label-md text-label-md text-primary font-bold cursor-default">Revenue</span>
+<span class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface cursor-pointer">Settings</span>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin py-8 mb-24">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h1 class="font-headline-lg text-headline-lg mb-1">Revenue Analytics</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant uppercase tracking-wide">System Loss &amp; Recovery trajectory</p>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 flex items-center gap-2 rounded-lg hover:opacity-90 transition-all font-bold">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                EXPORT
+            </button>
+</div>
+<!-- Key Figures Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-gutter">
+<!-- Daily Loss -->
+<div class="bg-surface-container border border-outline-variant p-gutter">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Daily Loss</span>
+<span class="material-symbols-outlined text-error text-[20px]">trending_down</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-error">-$14,202.40</div>
+<div class="font-mono-sm text-mono-sm text-on-surface-variant mt-1">+2.4% vs prev. day</div>
+</div>
+<!-- Monthly Projected -->
+<div class="bg-surface-container border border-outline-variant p-gutter">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Monthly Projected</span>
+<span class="material-symbols-outlined text-primary text-[20px]">equalizer</span>
+</div>
+<div class="font-headline-lg text-headline-lg">$428,500.00</div>
+<div class="font-mono-sm text-mono-sm text-on-surface-variant mt-1">Estimating 94% target hit</div>
+</div>
+<!-- Recovery Rate -->
+<div class="bg-surface-container border border-outline-variant p-gutter">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Recovery Rate</span>
+<span class="material-symbols-outlined text-primary text-[20px]">restore</span>
+</div>
+<div class="font-headline-lg text-headline-lg">78.2%</div>
+<div class="font-mono-sm text-mono-sm text-on-surface-variant mt-1">82 instances resolved</div>
+</div>
+</div>
+<!-- Main Analytics Area -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Loss Trend Chart -->
+<div class="lg:col-span-8 bg-surface-container border border-outline-variant flex flex-col">
+<div class="p-gutter border-b border-outline-variant flex justify-between items-center">
+<span class="font-label-md text-label-md font-bold text-on-surface uppercase tracking-widest">30-Day Loss Trend</span>
+<div class="flex gap-4">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">System Loss</span>
+</div>
+</div>
+</div>
+<div class="p-gutter flex-grow flex flex-col justify-end">
+<div class="chart-container">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 800 120">
+<line stroke="#1f1f1f" stroke-width="0.5" x1="0" x2="800" y1="30" y2="30"></line>
+<line stroke="#1f1f1f" stroke-width="0.5" x1="0" x2="800" y1="60" y2="60"></line>
+<line stroke="#1f1f1f" stroke-width="0.5" x1="0" x2="800" y1="90" y2="90"></line>
+<path class="trend-line" d="M0,80 L25,75 L50,85 L75,70 L100,60 L125,65 L150,55 L175,50 L200,60 L225,58 L250,55 L275,45 L300,50 L325,48 L350,42 L375,45 L400,38 L425,40 L450,35 L475,30 L500,32 L525,28 L550,25 L575,28 L600,22 L625,25 L650,20 L675,18 L700,22 L725,15 L750,12 L800,10"></path>
+</svg>
+</div>
+<div class="flex justify-between mt-4 font-mono-sm text-mono-sm text-on-surface-variant uppercase tracking-tighter">
+<span>30d Ago</span>
+<span>15d Ago</span>
+<span>Current</span>
+</div>
+</div>
+</div>
+<!-- District Breakdown -->
+<div class="lg:col-span-4 bg-surface-container border border-outline-variant">
+<div class="p-gutter border-b border-outline-variant">
+<span class="font-label-md text-label-md font-bold text-on-surface uppercase tracking-widest">District Breakdown</span>
+</div>
+<div class="p-gutter space-y-6">
+<!-- North -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-body-md text-body-md">North District</span>
+<span class="font-mono-sm text-mono-sm text-on-surface">$5,402</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest">
+<div class="h-full bg-primary" style="width: 38%;"></div>
+</div>
+</div>
+<!-- Central -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-body-md text-body-md">Central District</span>
+<span class="font-mono-sm text-mono-sm text-error">$6,810</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest">
+<div class="h-full bg-error" style="width: 48%;"></div>
+</div>
+</div>
+<!-- South -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-body-md text-body-md">South District</span>
+<span class="font-mono-sm text-mono-sm text-on-surface">$1,990</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest">
+<div class="h-full bg-primary" style="width: 14%;"></div>
+</div>
+</div>
+</div>
+<div class="p-gutter mt-2 border-t border-outline-variant bg-surface-container-low">
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                        Central District exhibits a <span class="text-error font-bold">12% variance</span> above threshold. Verification pending.
+                    </p>
+</div>
+</div>
+</div>
+<!-- Detailed Audit Table -->
+<div class="mt-gutter bg-surface-container border border-outline-variant overflow-hidden">
+<div class="p-gutter border-b border-outline-variant bg-surface-container-high">
+<span class="font-label-md text-label-md font-bold text-on-surface uppercase tracking-widest">Recent Anomalies</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant bg-surface-container-low">
+<th class="px-gutter py-4 font-bold uppercase">Timestamp</th>
+<th class="px-gutter py-4 font-bold uppercase">District</th>
+<th class="px-gutter py-4 font-bold uppercase">Node ID</th>
+<th class="px-gutter py-4 font-bold uppercase">Value</th>
+<th class="px-gutter py-4 font-bold uppercase text-right">Status</th>
+</tr>
+</thead>
+<tbody class="font-mono-sm text-mono-sm">
+<tr class="border-b border-outline-variant hover:bg-surface-container-high transition-colors">
+<td class="px-gutter py-4 text-on-surface-variant">2023-11-24 14:02:11</td>
+<td class="px-gutter py-4">CENTRAL-04</td>
+<td class="px-gutter py-4 text-primary font-bold">#VD-88219</td>
+<td class="px-gutter py-4">-$1,104.00</td>
+<td class="px-gutter py-4 text-right"><span class="px-2 py-1 bg-error-container text-error rounded-sm border border-error/20 font-bold text-[10px]">CRITICAL</span></td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-high transition-colors">
+<td class="px-gutter py-4 text-on-surface-variant">2023-11-24 13:58:45</td>
+<td class="px-gutter py-4">NORTH-11</td>
+<td class="px-gutter py-4 text-primary font-bold">#VD-88102</td>
+<td class="px-gutter py-4">-$450.22</td>
+<td class="px-gutter py-4 text-right"><span class="px-2 py-1 bg-secondary-container text-on-secondary-container rounded-sm border border-outline font-bold text-[10px]">PENDING</span></td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-high transition-colors">
+<td class="px-gutter py-4 text-on-surface-variant">2023-11-24 13:42:01</td>
+<td class="px-gutter py-4">CENTRAL-09</td>
+<td class="px-gutter py-4 text-primary font-bold">#VD-87994</td>
+<td class="px-gutter py-4">-$821.50</td>
+<td class="px-gutter py-4 text-right"><span class="px-2 py-1 bg-error-container text-error rounded-sm border border-error/20 font-bold text-[10px]">CRITICAL</span></td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-gutter py-4 text-on-surface-variant">2023-11-24 13:30:12</td>
+<td class="px-gutter py-4">SOUTH-02</td>
+<td class="px-gutter py-4 text-primary font-bold">#VD-87910</td>
+<td class="px-gutter py-4">-$112.00</td>
+<td class="px-gutter py-4 text-right"><span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant rounded-sm border border-outline font-bold text-[10px]">RECOVERED</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface border-t border-outline-variant flex justify-around items-center h-16 px-container-padding">
+<div class="flex flex-col items-center justify-center text-on-surface-variant active:opacity-80 transition-all">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-sm text-label-sm">Command</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant active:opacity-80 transition-all">
+<span class="material-symbols-outlined">warning</span>
+<span class="font-label-sm text-label-sm">Incidents</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary active:opacity-80 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-sm text-label-sm font-bold">Revenue</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant active:opacity-80 transition-all">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</div>
+</nav>
+<!-- Obsidian Background Visual -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none opacity-[0.02] z-[-1]">
+<div class="w-full h-full bg-repeat opacity-20" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCiEcBO1jMwCVi5s2IiqFiWZ3Gsr-szbqIAEHWkM6zPMTHBoztnyBGms8dBMQK8bMDAcn1c2xj2pfE3Ow-pB8IwheQ4mmJgoo79rJhF1dKp6nDzlsUcE-8FPYfGaSeFOBcL4BMRzys0pI0uXVqxwD5y-W8i0O1VDhFlDYZRIE7JQsbGKlj3E7hEbLoTht7v7fiTfb0vnJS6adhsPAmBJ6f-AYCsdqWm-0-9367RvIZxfP8x89J6vmLuRjonATSuuAMWKCaMLzU2A0M')"></div>
+</div>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const trendLine = document.querySelector('.trend-line');
+            if (trendLine) {
+                const length = trendLine.getTotalLength();
+                trendLine.style.strokeDasharray = length;
+                trendLine.style.strokeDashoffset = length;
+                trendLine.getBoundingClientRect();
+                trendLine.style.transition = 'stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1)';
+                trendLine.style.strokeDashoffset = '0';
+            }
+        });
+    </script>
+</body></html>

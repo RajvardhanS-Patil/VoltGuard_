@@ -36,21 +36,21 @@ class VGRadii {
 
   // ── Semantic Aliases ─────────────────────────────────────────────────────
 
-  /// Default card border radius.
-  static final BorderRadius card = lgRadius;
+  /// Default card border radius (strict 4px).
+  static final BorderRadius card = xsRadius;
 
-  /// Button border radius.
-  static final BorderRadius button = mdRadius;
+  /// Button border radius (strict 4px).
+  static final BorderRadius button = xsRadius;
 
-  /// Badge / chip border radius.
-  static final BorderRadius badge = fullRadius;
+  /// Badge / chip border radius (strict 4px, no pill shapes).
+  static final BorderRadius badge = xsRadius;
 
-  /// Input field border radius.
-  static final BorderRadius input = mdRadius;
+  /// Input field border radius (strict 4px).
+  static final BorderRadius input = xsRadius;
 
   /// Modal / bottom-sheet top corners.
   static const BorderRadius sheet = BorderRadius.only(
-    topLeft: Radius.circular(20.0),
-    topRight: Radius.circular(20.0),
+    topLeft: Radius.circular(4.0),
+    topRight: Radius.circular(4.0),
   );
 }

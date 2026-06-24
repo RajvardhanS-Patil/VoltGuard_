@@ -153,14 +153,6 @@ class _VGButtonState extends State<VGButton> {
         return BoxDecoration(
           color: _hovered ? _accentHover : _accentColor,
           borderRadius: VGRadii.button,
-          boxShadow: _hovered
-              ? [
-                  BoxShadow(
-                    color: _accentColor.withValues(alpha: 0.3),
-                    blurRadius: 16,
-                  ),
-                ]
-              : null,
         );
 
       case VGButtonTier.secondary:

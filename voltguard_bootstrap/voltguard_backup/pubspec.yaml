@@ -1,0 +1,83 @@
+name: voltguard
+description: VoltGuard — utility theft detection and grid intelligence platform.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+
+  # Routing
+  go_router: ^14.8.1
+
+  # Firebase
+  firebase_core: ^3.10.0
+  firebase_auth: ^5.4.0
+  cloud_firestore: ^5.6.0
+  firebase_database: ^11.3.0
+  firebase_messaging: ^15.2.0
+  firebase_storage: ^12.4.0
+  firebase_remote_config: ^5.3.0
+  firebase_crashlytics: ^4.3.0
+  firebase_performance: ^0.10.1
+  cloud_functions: ^5.3.0
+
+  # Models / codegen runtime (used from Phase 5 onward — see Implementation Architecture)
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
+
+  # Local persistence
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  shared_preferences: ^2.3.4
+
+  # Connectivity
+  connectivity_plus: ^6.1.2
+
+  # Charts
+  fl_chart: ^0.70.2
+
+  # Animation
+  flutter_animate: ^4.5.2
+
+  # Functional error handling
+  fpdart: ^1.1.1
+
+  # Logging
+  talker_flutter: ^4.5.4
+
+  # Permissions / metadata
+  permission_handler: ^11.3.1
+  package_info_plus: ^8.1.3
+
+  # Formatting
+  intl: ^0.20.1
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  build_runner: ^2.4.13
+  freezed: ^2.5.7
+  json_serializable: ^6.9.0
+  riverpod_generator: ^2.6.3
+
+  mocktail: ^1.0.4
+  golden_toolkit: ^0.15.0
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  # assets:
+  #   - assets/images/
+  #   - assets/branding/
