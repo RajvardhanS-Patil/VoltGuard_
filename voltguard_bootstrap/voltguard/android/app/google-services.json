@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1008422980843",
+    "firebase_url": "https://voltguard-5d05c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "voltguard-5d05c",
+    "storage_bucket": "voltguard-5d05c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1008422980843:android:698a4206b79be07a3e82ae",
+        "android_client_info": {
+          "package_name": "com.example.voltguard"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1008422980843-e4fvts32n7kmdngb33io614cb2p92rs0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPieoqpbjAJkoLK-DPhlo1JImAlfEejTU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1008422980843-e4fvts32n7kmdngb33io614cb2p92rs0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1008422980843-2rump08b5sqvo3svgmhvpfmdqro2ce5m.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.voltguard"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

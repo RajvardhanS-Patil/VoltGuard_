@@ -1,0 +1,20 @@
+{
+  "grid_telemetry": {
+    "sector_7g": {
+      "house_e": {
+        "timestamp": 1718824000000,
+        "nodeId": "house_e",
+        "buttonState": "1010",
+        "voltage": 220.0,
+        "supply_current": 15.0,
+        "consumer_current": 11.0,
+        "mismatch": 4.0,
+        "power_factor": 0.95,
+        "theft_probability": 80,
+        "ai_risk_score": 85,
+        "revenue_leakage": 1900,
+        "alertActive": false
+      }
+    }
+  }
+}
